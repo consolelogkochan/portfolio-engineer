@@ -4691,6 +4691,12 @@ PNGが圧縮されないことの確認になる。対象に入れていない�
 【追記（2026-11-14）】CI の監査（`composer audit`）は、重さに関わらず1件でも赤になる。この方針に従って今は上げない欠陥は、`composer.json` の `config.audit.ignore` に理由つきで外し、上げたときに外した設定も消す。
 
 - 最初の例：GHSA-63hm-g96r-2m2q（`laravel/framework`、Low。`Concurrency::run()` を使っていないため当たらない）
+- 2つ目の例（2026-12-01。12-01 の月次の点検で見つけた）：Symfony の5件。どれも本番の依存で、Symfony の公式のページに重さが書かれておらず、GitHub の勧告のデータベースを CVE の番号で探しても出てこなかった（2026-12-01）。`config.audit.ignore` の ID は CVE の番号で書いた（Composer 2.9.5 で、CVE の番号で外れることを確かめた）
+  - CVE-2026-133743（`symfony/http-kernel`）：inline fragments（Twig の `render()`・ESI）と Twig の `asset()`・`absolute_url()` を通らないため当たらない。Laravel の `asset()` は Laravel 自身の `UrlGenerator` で作る
+  - CVE-2026-133751・CVE-2026-133755（`symfony/mailer`）：本番は `smtps`・465 の implicit TLS で送る（19節）。勧告は implicit TLS を当たらないとする。2026-12-01 に、人が本番の `MAIL_SCHEME`・`MAIL_PORT` を確かめた
+  - CVE-2026-133746・CVE-2026-133754（`symfony/routing`）：Laravel の `route()`・`url()` は Symfony の `UrlGenerator` を通らないため当たらない。ホストの placeholder を持つルート（`domain`）も無い
+  - 直った版は、3つとも 8.1.12（`symfony/http-kernel` は、上げると `symfony/http-foundation` も上がる）。`laravel/framework` は上げなくてよい（`composer update --dry-run` で確かめた。2026-12-01）
+  - 再検討の条件（この5件）：メールの送り方を変えるとき（STARTTLS・587 や `require_tls` を使う、Resend の API に変える、など）／Symfony の fragments・`asset()`・`UrlGenerator` を通るコードを足すとき（Twig や Symfony の FrameworkBundle を入れる、ルートに `domain` を足す、など）
 - Composer の公式のドキュメントは、新しい書き方 `config.policy.advisories.ignore-id` を挙げ、`config.audit.ignore` を Deprecated としている。しかし、開発環境の Composer 2.9.5 は新しい書き方を読まなかった（2026-11-14）。Composer を上げるときに、書き方を見直す。古い書き方が読まれなくなれば、CI の監査が赤になって気づける
 - 再検討の条件：次にコードを触るとき（上げて、外した設定を消す）／`Concurrency` を使うコードを足すとき／キューの接続を `background` にするとき／Composer を上げるとき（書き方を見直す）
 - 気づく経路：月次の点検の監査は、外した勧告を出さなくなる。外した設定は `composer.json` にあり、次にコードを触るときに目に入る

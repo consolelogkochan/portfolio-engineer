@@ -82,7 +82,12 @@
         },
         "audit": {
             "ignore": {
-                "GHSA-63hm-g96r-2m2q": "Concurrency::run() を使っていないため当たらない（7-10i の割り込み、2026-11-14）。laravel/framework を 13.40.0 以上に上げたら、この行を消す"
+                "GHSA-63hm-g96r-2m2q": "Concurrency::run() を使っていないため当たらない（7-10i の割り込み、2026-11-14）。laravel/framework を 13.40.0 以上に上げたら、この行を消す",
+                "CVE-2026-133743": "symfony/http-kernel。inline fragments（Twig の render()・ESI）と Twig の asset()・absolute_url() を通らないため当たらない（12-01 の点検、2026-12-01）。symfony/http-kernel を 8.1.12 以上に上げたら、この行を消す",
+                "CVE-2026-133751": "symfony/mailer。本番は smtps・465 の implicit TLS で送り、勧告は implicit TLS を当たらないとする。2026-12-01 に人が本番の値を確かめた（12-01 の点検）。symfony/mailer を 8.1.12 以上に上げたら、この行を消す",
+                "CVE-2026-133755": "symfony/mailer。本番は smtps・465 の implicit TLS で送り、STARTTLS を通らない。勧告は implicit TLS を当たらないとする。2026-12-01 に人が本番の値を確かめた（12-01 の点検）。symfony/mailer を 8.1.12 以上に上げたら、この行を消す",
+                "CVE-2026-133746": "symfony/routing。Laravel の route()・url() は Symfony の UrlGenerator を通らないため当たらない（12-01 の点検、2026-12-01）。symfony/routing を 8.1.12 以上に上げたら、この行を消す",
+                "CVE-2026-133754": "symfony/routing。Laravel の route()・url() は Symfony の UrlGenerator を通らず、ホストの placeholder を持つルートも無いため当たらない（12-01 の点検、2026-12-01）。symfony/routing を 8.1.12 以上に上げたら、この行を消す"
             }
         }
     },
